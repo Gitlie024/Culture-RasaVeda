@@ -19,3 +19,24 @@ body { background: #0e0600; font-family: 'DM Sans', sans-serif; }
 .card-title { font-size: 0.9rem; font-weight: 500; color: #f5e6cc; margin-bottom: 4px; }
 .card-sub { font-size: 0.78rem; color: rgba(240,230,211,0.4); margin-bottom: 8px; }
 .tag { display: inline-block; font-size: 0.68rem; padding: 2px 9px; border-radius: 999px; background: rgba(255,153,51,0.1); color: rgba(255,153,51,0.7); }
+/* ================= CONTEXT BANNER ================= */
+
+.context-banner {
+  background: rgba(255,153,51,0.08);
+  border: 1px solid rgba(255,153,51,0.2);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 1.5rem;
+}
+
+.context-banner h3 {
+  color: #FF9933;
+  margin-bottom: 6px;
+  font-size: 1rem;
+}
+
+.context-banner p {
+  font-size: 0.85rem;
+  color: rgba(240,230,211,0.6);
+  line-height: 1.5;
+}
