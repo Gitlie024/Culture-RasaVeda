@@ -3,50 +3,92 @@ import { Link } from "react-router-dom";
 import "./styles.css";
 
 export default function FoodTimeline() {
-  /*
-=========================================================
- FEATURE: Historical Food Timeline
-=========================================================
 
- GOAL:
-Show Indian food history grouped by era on a timeline.
+  // 🔥 STEP 1 — Static Data
+  const eras = [
+    {
+      year: "2600 BC",
+      era: "Indus Valley",
+      dish: "🫙",
+      desc: "Early grains, lentils, and primitive cooking methods"
+    },
+    {
+      year: "1500 BC",
+      era: "Vedic Age",
+      dish: "🥛",
+      desc: "Milk, ghee, barley and simple vegetarian meals"
+    },
+    {
+      year: "1200 AD",
+      era: "Medieval India",
+      dish: "🍖",
+      desc: "Introduction of rich curries and Mughlai cuisine"
+    },
+    {
+      year: "1600 AD",
+      era: "Mughal Era",
+      dish: "🍛",
+      desc: "Biryani, kebabs, and aromatic spices flourish"
+    },
+    {
+      year: "1800 AD",
+      era: "Colonial India",
+      dish: "🍵",
+      desc: "Tea culture and fusion dishes emerge"
+    },
+    {
+      year: "2000+",
+      era: "Modern India",
+      dish: "🍕",
+      desc: "Fusion food, global influence, street food boom"
+    }
+  ];
 
----------------------------------------------------------
- REQUIREMENTS:
-1. Static array of eras with: year, era, dish, description
-2. Horizontal scrollable timeline layout
-3. Each node shows year, era name, dish and description
-
----------------------------------------------------------
- IMPLEMENTATION STEPS:
-
-STEP 1 — Create eras array with sample data
-         Example: { year: "2600 BC", era: "Indus Valley", dish: "🫙", desc: "..." }
-STEP 2 — Render a horizontal scrollable container
-STEP 3 — For each era render a timeline node with a dot connector
-
----------------------------------------------------------
- EXPECTED OUTPUT:
-
-✔ Timeline scrolls horizontally
-✔ Each node shows year, era, dish emoji and short description
-✔ Dots connected by a horizontal line
-
----------------------------------------------------------
- DO NOT:
-- Use any timeline library
-=========================================================
-*/
   return (
-    <div className="feature-page">
+    <div className="page">
+      {/* 🔙 Back */}
       <Link to="/" className="page-back">← Back</Link>
-      <h1>Historical Food Timeline</h1>
 
-      <div className="todo-box">
-        <p>Horizontally scrollable timeline with era nodes</p>
+      {/* 🧠 Header */}
+      <div className="page-header">
+        <h1 className="page-title">Historical Food Timeline</h1>
+        <p className="page-sub">
+          Explore how Indian cuisine evolved across centuries
+        </p>
       </div>
 
-      <div className="placeholder">⏳ HorizontalTimeline</div>
+      {/* ⚠️ TODO Banner */}
+      <div className="todo-banner">
+        <strong>Timeline Feature</strong>
+        Horizontally scrollable food history with connected nodes
+      </div>
+
+      {/* 🚀 Timeline */}
+      <div className="timeline-container">
+        <div className="timeline">
+          {eras.map((item, index) => (
+            <div className="timeline-node" key={index}>
+
+              {/* Line (except last) */}
+              {index !== eras.length - 1 && (
+                <div className="line"></div>
+              )}
+
+              {/* Dot */}
+              <div className="dot"></div>
+
+              {/* Content */}
+              <div className="content">
+                <h3>{item.year}</h3>
+                <h4>{item.era}</h4>
+                <div className="dish">{item.dish}</div>
+                <p>{item.desc}</p>
+              </div>
+
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
